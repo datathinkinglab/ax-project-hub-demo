@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AX Project Hub · 목업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#eef3f0; --card:#fff; --ink:#1d2b25; --sub:#5f6f68; --line:#dfe7e3;
+  --g:#1f9d6f; --g2:#e3f4ec; --g3:#c5e8d8;
+  --done:#1f9d6f; --sub-c:#2f6fd6; --rev:#e0860f; --miss:#d64545; --wait:#98a6a0;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--g)}
+.demo{background:#fff6d6;border-bottom:1px solid #f0dc9a;font-size:13px}
+.demo-in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:7px 18px}
+.demo b{color:#7a5a00}
+.demo select{padding:3px 6px;border:1px solid #e2cf8a;border-radius:6px;background:#fff}
+.safety{background:#fdeceb;color:#8a2323;font-size:12.5px;padding:6px 18px;border-bottom:1px solid #f4c9c6}
+.wrap{display:flex;min-height:calc(100vh - 70px)}
+.side{width:228px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:800;font-size:18px;padding:0 8px 4px;letter-spacing:-.3px}
+.logo span{color:var(--g)}
+.cname{font-size:12px;color:var(--sub);padding:0 8px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.nav:hover{background:var(--g2)}
+.nav.on{background:var(--g);color:#fff}
+.nav .ic{width:18px;text-align:center;opacity:.85}
+.badge{margin-left:auto;background:var(--miss);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
+.nav.on .badge{background:#fff;color:var(--g)}
+.nextcard{margin-top:auto;background:var(--g2);border-radius:12px;padding:12px;font-size:12.5px}
+.nextcard b{display:block;font-size:13.5px;margin:2px 0}
+main{flex:1;min-width:0;padding:22px 26px 60px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.4px}
+.lead{color:var(--sub);margin:0 0 18px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g32{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.grid>*{min-width:0}
+.mx td:first-child{white-space:nowrap}
+.card{background:var(--card);border-radius:var(--r);padding:18px;border:1px solid #e6ece9}
+.card h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.card h2 .muted{font-weight:500}
+.muted{color:var(--sub);font-size:12.5px}
+.kpi{display:flex;align-items:center;gap:14px}
+.kpi .t{font-size:13px;color:var(--sub)}
+.kpi .v{font-size:22px;font-weight:800}
+.ring{flex:none}
+.notice{background:#fff;border-left:4px solid var(--g);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;border:0;cursor:default}
+.c-done{background:#dcf3e8;color:#11734f}
+.c-sub{background:#e2ecfc;color:#1f56b0}
+.c-rev{background:#fdefd9;color:#9a5a00}
+.c-miss{background:#fbe1e1;color:#a52b2b}
+.c-wait{background:#eef1f0;color:#6c7a74}
+button.chip{cursor:pointer}
+.av{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:700;color:#fff;flex:none}
+.avs{display:flex}
+.avs .av{margin-left:-7px;border:2px solid #fff}
+.avs .av:first-child{margin-left:0}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.d-red{background:var(--miss)}.d-amber{background:var(--rev)}.d-blue{background:var(--sub-c)}
+.rule{font-size:11px;color:var(--sub);background:#f2f5f4;border-radius:5px;padding:0 5px;margin-left:4px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 13px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--g)}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.warn{color:#9a5a00;border-color:#f1d3a6}
+.btn.sm{padding:3px 9px;font-size:12.5px;border-radius:7px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.teamcard{cursor:pointer;transition:box-shadow .15s}
+.teamcard:hover{box-shadow:0 4px 18px rgba(20,60,40,.09)}
+.bar{height:8px;background:#edf2ef;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:99px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}
+.cal .h{color:var(--sub);font-weight:600;padding:3px 0}
+.cal .d{padding:6px 0;border-radius:8px;position:relative}
+.cal .o{color:#c1cbc7}
+.cal .td{outline:2px solid var(--g);font-weight:800}
+.cal .ev1{background:var(--g);color:#fff;font-weight:700}
+.cal .ev2{background:var(--g3);font-weight:700}
+.big .cal .d{padding:14px 0;font-size:13px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--sub);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.overlay{position:fixed;inset:0;background:rgba(20,35,28,.35);display:none;z-index:20}
+.overlay.on{display:block}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(620px,100%);background:#fff;z-index:21;transform:translateX(100%);transition:transform .2s;overflow-y:auto;box-shadow:-8px 0 30px rgba(0,0,0,.08)}
+.panel.on{transform:none}
+.ph{position:sticky;top:0;background:#fff;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;z-index:2}
+.ph h3{margin:0;font-size:17px;flex:1}
+.pb{padding:18px 20px 40px}
+.sec{margin-bottom:22px}
+.sec h4{font-size:13.5px;margin:0 0 8px;color:var(--sub)}
+label.f{display:block;font-size:12.5px;color:var(--sub);margin:10px 0 4px;font-weight:600}
+input[type=text],input[type=date],input[type=number],select.f,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--g3);border-color:var(--g)}
+.chk{display:flex;gap:8px;align-items:flex-start;background:#fdf3f2;border-radius:9px;padding:9px 11px;font-size:13px;margin-top:10px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:13.5px}
+.kv dt{color:var(--sub)}
+.kv dd{margin:0;white-space:pre-wrap}
+.cmt{background:#f5f8f7;border-radius:9px;padding:8px 11px;margin-top:6px;font-size:13px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;cursor:pointer;font-weight:600;font-size:13px}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g)}
+.ck{min-width:66px;cursor:pointer}
+.empty{color:var(--sub);text-align:center;padding:24px 0}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1d2b25;color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.ro{font-size:12px;color:var(--sub);background:#f2f5f4;border-radius:7px;padding:5px 9px;display:inline-block}
+.hide{display:none!important}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g32{grid-template-columns:1fr}}
+@media (max-width:960px){
+  .wrap{flex-direction:column}
+  .side{width:auto;flex-direction:row;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);gap:6px;position:sticky;top:0;z-index:5}
+  .logo,.cname,.nextcard{display:none}
+  .nav{white-space:nowrap;padding:7px 11px}
+  main{padding:16px 14px 50px}
+  .g2{grid-template-columns:1fr}
+}
+@media (max-width:560px){.g4{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="demo-in">
+  <b>목업 · 가상 데이터</b>
+  <span>입력한 내용은 이 브라우저에만 저장됩니다.</span>
+  <span class="sp"></span>
+  <label for="roleSel">보는 사람</label>
+  <select id="roleSel"></select>
+  <button class="btn sm" id="resetBtn">예시 초기화</button>
+</div></div>
+<div class="safety">환자 정보·개인정보·병원 내부 자료는 입력하지 마세요. 이 목업은 교육 운영 흐름을 보여 주기 위한 화면입니다.</div>
+
+<div class="wrap">
+  <aside class="side" id="side"></aside>
+  <main id="main"></main>
+</div>
+
+<div class="overlay" id="ov"></div>
+<aside class="panel" id="panel"><div class="ph"><h3 id="pt"></h3><button class="btn sm" id="pclose">닫기</button></div><div class="pb" id="pbody"></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- 기본 도구 ---------- */
+const KEY='axhub-mockup-v1', RKEY='axhub-mockup-role';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOUR=3600e3, DAY=86400e3;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)};
+const todayS=()=>ymd(new Date());
+const WK='일월화수목금토';
+const fmtD=s=>{const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WK[d.getDay()]})`};
+const fmtDT=ms=>{const d=new Date(ms);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const mondayOf=s=>{const d=parseD(s);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ymd(d)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)}
+
+/* ---------- 과정 틀 ---------- */
+const TPS=[
+  {k:'t1',name:'1회차 집체 · 킥오프',off:0,type:'집체'},
+  {k:'t2',name:'중간점검 ①',off:7,type:'점검'},
+  {k:'t3',name:'2회차 집체',off:28,type:'집체'},
+  {k:'t4',name:'중간점검 ②',off:42,type:'점검'},
+  {k:'t5',name:'3회차 집체',off:56,type:'집체'},
+  {k:'t6',name:'중간점검 ③',off:70,type:'점검'},
+  {k:'t7',name:'최종 리허설 점검',off:84,type:'점검'},
+  {k:'t8',name:'4회차 집체 · 최종 발표',off:91,type:'집체'}];
+const MS=[
+  {k:'m1',name:'과제정의서',tp:'t2',form:['해결할 문제와 대상 업무','AS-IS → TO-BE 한 줄 요약','이번 과정에서 만들 MVP 범위']},
+  {k:'m2',name:'업무 흐름·데이터 정리',tp:'t3',form:['현재 업무 흐름(단계별)','필요한 입력 자료와 출처','민감정보 포함 여부와 처리 방법']},
+  {k:'m3',name:'프로토타입 v0',tp:'t4',form:['만든 것(링크 또는 설명)','동작 확인한 시나리오','막힌 점']},
+  {k:'m4',name:'MVP 기능 구현',tp:'t5',form:['구현한 기능 목록','현업 사용자 반응','남은 과제']},
+  {k:'m5',name:'현장 테스트 결과',tp:'t6',form:['테스트 대상·기간','측정한 지표와 결과','개선 사항']},
+  {k:'m6',name:'최종 보고서 초안',tp:'t7',form:['요약','성과(정량·정성)','확산 계획']},
+  {k:'m7',name:'최종 발표 자료',tp:'t8',form:['발표 자료 링크 또는 설명','시연 시나리오','발표자']}];
+const TP=k=>TPS.find(t=>t.k===k);
+const tpDate=k=>addD(S.cohort.start,TP(k).off);
+const dueMs=m=>{const d=parseD(addD(tpDate(MS.find(x=>x.k===m).tp),-1));d.setHours(23,59,0,0);return d.getTime()};
+
+const ROLES={
+  inst:{label:'강사',name:'이승묵'},
+  ops:{label:'운영사',name:'김운영'},
+  hr:{label:'교육담당자',name:'박교육'},
+  lead:{label:'팀장 (미리보기 · 1팀)',name:'한지원',team:'A'},
+  obs:{label:'참관자',name:'정참관'}};
+let role=load(RKEY)||'inst'; if(!ROLES[role]) role='inst';
+const me=()=>ROLES[role];
+function can(act,team){
+  const own=role==='lead'&&team===ROLES.lead.team;
+  switch(act){
+    case 'feedback': case 'settings': case 'status': return role==='inst';
+    case 'submit': case 'checkin': case 'charter': return role==='inst'||role==='ops'||own;
+    case 'teamEdit': return role==='inst'||role==='ops';
+    case 'comment': return role==='inst'||role==='ops'||own;
+    case 'issue': return role==='inst'||own;
+    case 'ack': return role==='inst'||role==='ops';
+    case 'seeCheckins': return role!=='obs';
+    case 'seeIssues': return role==='inst'||role==='ops'||role==='lead';
+    case 'seeDesk': return role==='inst'||role==='ops';
+  }
+  return false;
+}
+
+/* ---------- 예시 데이터 ---------- */
+const COLORS=['#1f9d6f','#2f6fd6','#8a5bd6','#e0860f','#d64582','#178a9c','#6b7a2a'];
+function seed(){
+  const now=Date.now(), t=todayS(), start=addD(t,-42);
+  const st={v:1,cohort:{name:'2027 AI 실무 혁신 부트캠프',org:'가톨릭관동대 국제성모병원',start,
+    notice:'중간점검 ② 주간입니다. 프로토타입 v0 제출 후 화면 캡처 대신 동작 설명을 남겨 주세요.',
+    cfg:{fbWarn:36,fbHours:48,reviseDays:7,checkinMiss:2,blockedWeeks:2,issueDays:14,soonDays:2}},
+    teams:[],subs:[],checkins:[],issues:[],audit:[],acks:{}};
+  const T=(id,name,dept,topic,track,level,mvp,members,charter)=>st.teams.push({id,name,dept,topic,track,level,mvp,members,charter});
+  const C=(problem,asis,tobe,data,effect,secure,ver)=>({problem,asis,tobe,input:'',rules:'',output:'',data,effect,secure,versions:ver,updated:now-12*DAY});
+  T('A','1팀','간호부','퇴원 교육 안내문 자동 작성','A',3,'환자 유형별 퇴원 안내문 초안을 만들어 주는 웹 도구',
+    [['한지원','PM'],['오세라','빌더'],['김도윤','QA'],['이하늘','문서']],
+    C('퇴원 안내문을 간호사가 매번 손으로 작성해 시간이 오래 걸림','병동별 양식을 복사해 수정, 1건 15분','유형 선택 → 초안 자동 생성 → 검토 후 출력, 1건 5분','표준 안내문 양식(개인정보 없음)','작성 시간 60% 단축',true,3));
+  T('B','2팀','원무팀','보험 심사 반송 사유 분류','B',2,'반송 사유 문장을 유형별로 분류하고 조치 안내를 붙이는 도구',
+    [['최민준','PM'],['서유진','빌더'],['강태오','문서']],
+    C('반송 사유 확인과 담당자 배정이 늦음','엑셀로 수기 분류, 주 1회 취합','사유 입력 → 유형·담당 자동 제안','가상화한 반송 사유 문장 200건','처리 리드타임 2일 → 당일',true,2));
+  T('C','3팀','약제부','약품 재고·발주 예측','C',2,'주간 소모량으로 발주 필요 품목을 알려 주는 대시보드',
+    [['윤서준','PM'],['정예린','빌더'],['박지호','QA'],['문가은','문서']],
+    C('결품·과다 재고가 반복됨','담당자 경험으로 발주','소모 추세 기반 발주 알림','품목별 주간 소모량(집계값)','결품 건수 절반',true,1));
+  T('D','4팀','진단검사의학과','검사 결과 문의 응대 도우미','B',3,'자주 묻는 검사 문의에 표준 답변을 찾아 주는 도우미',
+    [['임하준','PM'],['배수아','빌더'],['신동현','QA']],
+    C('외래 문의 전화가 몰려 검사 업무가 끊김','전화로 개별 응대','표준 답변 검색 → 안내','공개된 검사 안내 자료','문의 응대 시간 40% 감소',true,2));
+  T('E','5팀','행정지원팀','회의록·보고서 요약 도우미','A',1,'회의 메모를 받아 결정·할 일 중심 요약을 만드는 도구',
+    [['조은우','PM'],['남지안','빌더'],['홍서현','문서']],
+    C('회의록 정리가 늦어 후속 조치가 누락됨','담당자가 다음 날 정리','회의 직후 요약 초안 자동 생성','','',false,1));
+  const due=m=>{const d=parseD(addD(addD(start,TPS.find(x=>x.k===MS.find(y=>y.k===m).tp).off),-1));d.setHours(23,59,0,0);return d.getTime()};
+  const sub=(team,ms,at,status,fbText,fbAt,extra={})=>{
+    const m=MS.find(x=>x.k===ms);
+    const content={}; m.form.forEach((f,i)=>content[f]=extra.c?.[i]??'(예시) '+f+'에 대한 팀 작성 내용');
+    st.subs.push({id:uid(),team,ms,at,by:extra.by||'김운영(대리 기록)',content,secure:true,late:at>due(ms),
+      status,fbText:fbText||'',fbAt:fbAt||null,fbBy:fbText?'이승묵':'',comments:extra.cm||[]});
+  };
+  // 1팀 정상
+  sub('A','m1',due('m1')-30*HOUR,'done','범위가 명확합니다. 병동 2곳으로 시작하세요.',due('m1')+20*HOUR);
+  sub('A','m2',due('m2')-20*HOUR,'done','표준 양식 출처를 문서에 남겨 두세요.',due('m2')+26*HOUR);
+  sub('A','m3',due('m3')-6*HOUR,'submitted',null,null,{by:'한지원',c:['https://example.com/demo (가상 링크)','내과 병동 퇴원 안내문 3종 생성 확인','출력 양식 줄바꿈이 깨짐']});
+  // 2팀 피드백 대기
+  sub('B','m1',due('m1')-10*HOUR,'done','좋습니다.',due('m1')+30*HOUR);
+  sub('B','m2',due('m2')-8*HOUR,'done','가상화 기준을 표로 정리해 주세요.',due('m2')+40*HOUR);
+  sub('B','m3',due('m3')-40*HOUR,'submitted',null,null,{cm:[{by:'김운영',at:due('m3')-30*HOUR,t:'팀에서 오늘 중 피드백을 기다리고 있습니다.'}]});
+  // 3팀 미제출·체크인 누락
+  sub('C','m1',due('m1')-2*HOUR,'done','데이터 범위를 품목 30개로 줄이세요.',due('m1')+44*HOUR);
+  sub('C','m2',due('m2')+30*HOUR,'done','확인했습니다.',due('m2')+70*HOUR);
+  // 4팀 막힌 점 반복
+  sub('D','m1',due('m1')-50*HOUR,'done','훌륭합니다.',due('m1')+10*HOUR);
+  sub('D','m2',due('m2')-15*HOUR,'done','공개 자료 목록 좋습니다.',due('m2')+22*HOUR);
+  sub('D','m3',due('m3')-20*HOUR,'submitted',null,null);
+  // 5팀 보완 요청 후 방치
+  sub('E','m1',due('m1')+20*HOUR,'done','기대효과는 다음 제출까지 채워 주세요.',due('m1')+60*HOUR);
+  sub('E','m2',now-11*DAY,'revise','회의 메모 예시가 실제 회의 내용으로 보입니다. 가상 메모로 바꿔 다시 올려 주세요.',now-10*DAY);
+  // 주간 체크인 (1회차 주부터 지난주까지)
+  const w0=mondayOf(start), thisW=mondayOf(t);
+  const weeks=[]; for(let w=w0; w<thisW; w=addD(w,7)) weeks.push(w);
+  const prog=['환경 설정과 역할 분담','과제 범위 정리','데이터 목록 작성','화면 흐름 그리기','첫 기능 연결','프로토타입 보완'];
+  weeks.forEach((w,i)=>{
+    for(const tm of ['A','B','C','D','E']){
+      if(tm==='C'&&i>=weeks.length-2) continue;
+      if(tm==='E'&&i===weeks.length-1) continue;
+      let blocked='', resolved=false;
+      if(tm==='D'&&i>=weeks.length-2){blocked='검사 안내 자료의 최신본을 어디서 받아야 하는지 모름';}
+      if(tm==='A'&&i===2){blocked='노트북에서 프로그램 설치 권한이 없음';resolved=true}
+      st.checkins.push({team:tm,week:w,progress:prog[Math.min(i,prog.length-1)],blocked,resolved,next:'다음 단계 진행',by:tm==='A'?'한지원':'김운영(대리 기록)',at:parseD(addD(w,4)).getTime()+15*HOUR});
+    }
+  });
+  st.issues.push({id:uid(),team:'D',title:'검사 안내 자료 최신본 확보 경로 확인',owner:'운영사',status:'open',at:now-18*DAY,resolvedAt:null});
+  st.issues.push({id:uid(),team:'B',title:'반송 사유 예시 문장 가상화 기준 합의',owner:'강사',status:'open',at:now-4*DAY,resolvedAt:null});
+  st.issues.push({id:uid(),team:'A',title:'교육용 노트북 프로그램 설치 권한',owner:'교육담당자',status:'resolved',at:now-30*DAY,resolvedAt:now-26*DAY});
+  st.audit.push({at:now-DAY,by:'시스템',t:'예시 과정을 만들었습니다.'});
+  return st;
+}
+let S=load(KEY); if(!S||S.v!==1){S=seed();store(KEY,S)}
+function save(t){if(t) S.audit.unshift({at:Date.now(),by:me().name+' ('+me().label.split(' ')[0]+')',t}); S.audit=S.audit.slice(0,300); store(KEY,S); render()}
+
+/* ---------- 상태·경고 계산 ---------- */
+const team=id=>S.teams.find(t=>t.id===id);
+const subsOf=(tm,ms)=>S.subs.filter(s=>s.team===tm&&s.ms===ms).sort((a,b)=>b.at-a.at);
+function msState(tm,ms){
+  const s=subsOf(tm,ms)[0];
+  if(s) return {k:s.status==='done'?'done':s.status==='revise'?'rev':'sub',sub:s};
+  return {k:Date.now()>dueMs(ms)?'miss':'wait'};
+}
+const STL={done:'완료',sub:'제출',rev:'보완 요청',miss:'미제출',wait:'예정'};
+const chip=(k,txt)=>`<span class="chip c-${k}">${esc(txt||STL[k])}</span>`;
+function weeksClosed(){const out=[];const thisW=mondayOf(todayS());for(let w=mondayOf(S.cohort.start);w<thisW;w=addD(w,7))out.push(w);return out}
+function warnings(){
+  const now=Date.now(), cfg=S.cohort.cfg, W=[];
+  for(const t of S.teams){
+    for(const m of MS){
+      const st=msState(t.id,m.k), due=dueMs(m.k);
+      if(st.k==='miss') W.push({lv:'red',team:t.id,rule:'WR-01',risk:true,txt:`${m.name} 마감(${fmtDT(due)})이 지났는데 제출이 없습니다.`});
+      if(st.k==='wait'&&due-now<cfg.soonDays*DAY&&due>now) W.push({lv:'amber',team:t.id,rule:'WR-02',txt:`${m.name} 마감이 ${Math.ceil((due-now)/HOUR)}시간 남았습니다.`});
+      if(st.k==='sub'){const h=(now-st.sub.at)/HOUR;
+        if(h>=cfg.fbHours) W.push({lv:'red',team:t.id,rule:'WR-03',txt:`${m.name} 제출 후 ${Math.floor(h)}시간째 피드백이 없습니다.`});
+        else if(h>=cfg.fbWarn) W.push({lv:'amber',team:t.id,rule:'WR-03',txt:`${m.name} 피드백 기한까지 ${Math.ceil(cfg.fbHours-h)}시간 남았습니다.`});}
+      if(st.k==='rev'&&now-(st.sub.fbAt||st.sub.at)>cfg.reviseDays*DAY) W.push({lv:'red',team:t.id,rule:'WR-04',risk:true,txt:`${m.name} 보완 요청 후 ${Math.floor((now-st.sub.fbAt)/DAY)}일째 재제출이 없습니다.`});
+    }
+    const wk=weeksClosed().slice(-cfg.checkinMiss);
+    if(wk.length===cfg.checkinMiss&&wk.every(w=>!S.checkins.find(c=>c.team===t.id&&c.week===w))) W.push({lv:'red',team:t.id,rule:'WR-05',risk:true,txt:`주간 체크인이 ${cfg.checkinMiss}주 연속 비어 있습니다.`});
+    const bw=weeksClosed().slice(-cfg.blockedWeeks);
+    if(bw.length===cfg.blockedWeeks&&bw.every(w=>{const c=S.checkins.find(c=>c.team===t.id&&c.week===w);return c&&c.blocked&&!c.resolved})) W.push({lv:'amber',team:t.id,rule:'WR-06',txt:`같은 막힌 점이 ${cfg.blockedWeeks}주째 풀리지 않았습니다.`});
+    if(now>dueMs('m1')&&!t.charter.secure) W.push({lv:'amber',team:t.id,rule:'WR-07',txt:'보안 확인을 마친 과제정의서가 없습니다.'});
+  }
+  for(const i of S.issues) if(i.status==='open'&&now-i.at>cfg.issueDays*DAY) W.push({lv:'amber',team:i.team,rule:'WR-09',txt:`이슈 「${i.title}」가 ${Math.floor((now-i.at)/DAY)}일째 열려 있습니다.`});
+  return W;
+}
+function riskTeams(){const W=warnings();return S.teams.filter(t=>W.some(w=>w.team===t.id&&w.risk))}
+function deskItems(){return S.subs.filter(s=>s.status==='submitted'&&subsOf(s.team,s.ms)[0]===s).sort((a,b)=>a.at-b.at)}
+function rates(){
+  const now=Date.now(), dueMsList=MS.filter(m=>dueMs(m.k)<now);
+  let need=0,got=0; for(const t of S.teams) for(const m of dueMsList){need++; if(msState(t.id,m.k).k!=='miss') got++}
+  const fbAll=S.subs.length, fbDone=S.subs.filter(s=>s.status!=='submitted').length;
+  const wk=weeksClosed(); const ckNeed=wk.length*S.teams.length; const ckGot=S.checkins.filter(c=>wk.includes(c.week)).length;
+  return {submit:need?got/need:0,fb:fbAll?fbDone/fbAll:0,ck:ckNeed?ckGot/ckNeed:0};
+}
+
+/* ---------- 작은 그림 ---------- */
+function ring(p,color){const r=26,c=2*Math.PI*r;return `<svg class="ring" width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="${r}" fill="none" stroke="#edf2ef" stroke-width="8"/><circle cx="33" cy="33" r="${r}" fill="none" stroke="${color||'var(--g)'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 33 33)"/><text x="33" y="37" text-anchor="middle" font-size="13" font-weight="800" fill="#1d2b25">${Math.round(p*100)}%</text></svg>`}
+function bars(data,max,color){
+  const w=Math.max(data.length*44,260),h=130,bw=22,T=20; max=Math.max(max,1);
+  let s=`<svg width="100%" viewBox="0 0 ${w} ${h+T+28}" role="img">`;
+  for(let i=0;i<=max;i++){if(max>6&&i%2)continue;const y=T+h-(i/max)*h;s+=`<line x1="0" x2="${w}" y1="${y}" y2="${y}" stroke="#eef2f0"/>`}
+  data.forEach((d,i)=>{const x=i*(w/data.length)+(w/data.length-bw)/2;const bh=(d.v/max)*h;
+    s+=`<rect x="${x}" y="${T+h-bh}" width="${bw}" height="${Math.max(bh,0)}" rx="6" fill="${d.future?'#d9e4df':(color||'#1f9d6f')}"/>`;
+    s+=`<text x="${x+bw/2}" y="${T+h-bh-5}" text-anchor="middle" font-size="11" fill="#5f6f68">${d.future?'':d.v}</text>`;
+    s+=`<text x="${x+bw/2}" y="${T+h+20}" text-anchor="middle" font-size="11" fill="#5f6f68">${esc(d.l)}</text>`});
+  return s+'</svg>';
+}
+const avatar=(name,i)=>`<span class="av" style="background:${COLORS[(i??name.charCodeAt(0))%COLORS.length]}" title="${esc(name)}">${esc(name.slice(-2))}</span>`;
+function calendar(month,big){
+  const first=parseD(month+'-01'), y=first.getFullYear(), m=first.getMonth();
+  const evs={}; TPS.forEach(t=>evs[tpDate(t.k)]=t);
+  let s=`<div class="cal">`+[...WK].map(d=>`<div class="h">${d}</div>`).join('');
+  const st=new Date(y,m,1-first.getDay());
+  for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=ymd(d);const e=evs[k];
+    if(i>=35&&d.getMonth()!==m)break;
+    s+=`<div class="d ${d.getMonth()!==m?'o':''} ${k===todayS()?'td':''} ${e?(e.type==='집체'?'ev1':'ev2'):''}" title="${e?esc(e.name):''}">${d.getDate()}</div>`}
+  return s+'</div>';
+}
+function nextTp(){const t=todayS();return TPS.find(x=>tpDate(x.k)>=t)}
+
+/* ---------- 화면 ---------- */
+const MENU=[
+  {k:'dash',ic:'◉',t:'현황판'},
+  {k:'desk',ic:'✎',t:'피드백 작업대',can:'seeDesk'},
+  {k:'teams',ic:'◫',t:'팀'},
+  {k:'checkins',ic:'☑',t:'주간 체크인',can:'seeCheckins'},
+  {k:'schedule',ic:'▦',t:'일정'},
+  {k:'issues',ic:'!',t:'Issue Log',can:'seeIssues'},
+  {k:'settings',ic:'⚙',t:'설정',can:'settings'}];
+function route(){let r=(location.hash||'#dash').slice(1);const m=MENU.find(x=>x.k===r);if(!m||(m.can&&!can(m.can)))r='dash';return r}
+function render(){
+  const r=route();
+  const n=nextTp();
+  $('#side').innerHTML=`<div class="logo">AX <span>Project Hub</span></div><div class="cname">${esc(S.cohort.org)}<br>${esc(S.cohort.name)}</div>`+
+    MENU.filter(m=>!m.can||can(m.can)).map(m=>`<a class="nav ${m.k===r?'on':''}" href="#${m.k}"><span class="ic">${m.ic}</span>${m.t}${m.k==='desk'&&deskItems().length?`<span class="badge">${deskItems().length}</span>`:''}</a>`).join('')+
+    (n?`<div class="nextcard">다음 일정<b>${esc(n.name)}</b>${fmtD(tpDate(n.k))} · ${n.type}</div>`:'');
+  const V={dash:vDash,desk:vDesk,teams:vTeams,checkins:vCheckins,schedule:vSchedule,issues:vIssues,settings:vSettings};
+  $('#main').innerHTML=V[r]();
+  if(openPanel) openPanel();
+}
+const head=(t,sub)=>`<h1>${esc(t)}</h1><p class="lead">${sub}</p>`;
+const roNote=()=>role==='hr'?'<span class="ro">교육담당자는 보기만 할 수 있습니다.</span>':role==='obs'?'<span class="ro">참관자는 과제와 현황만 볼 수 있습니다.</span>':'';
+
+function vDash(){
+  const W=warnings(), R=rates(), risk=riskTeams(), desk=deskItems();
+  const now=Date.now(), ord={red:0,amber:1};
+  const todo=W.slice().sort((a,b)=>ord[a.lv]-ord[b.lv]);
+  const visTodo=role==='lead'?todo.filter(w=>w.team===ROLES.lead.team):role==='obs'?todo.filter(w=>!['WR-05','WR-06','WR-09'].includes(w.rule)):todo;
+  const msBars=MS.map(m=>({l:m.k.replace('m','M'),v:S.teams.filter(t=>msState(t.id,m.k).k==='done').length,future:dueMs(m.k)>now&&!S.subs.some(s=>s.ms===m.k)}));
+  const wk=weeksClosed().slice(-6);
+  const ckBars=wk.map((w,i)=>({l:fmtD(w).replace(/\(.\)/,''),v:S.checkins.filter(c=>c.week===w).length}));
+  let mx=`<div class="tbl-wrap"><table class="mx"><thead><tr><th>팀</th>${MS.map(m=>`<th title="${esc(m.name)}">${m.k.replace('m','M')}<div class="muted" style="font-weight:500">${fmtD(addD(tpDate(m.tp),-1))}</div></th>`).join('')}</tr></thead><tbody>`;
+  for(const t of S.teams){mx+=`<tr><td><a href="#teams" data-team="${t.id}"><b>${esc(t.name)}</b></a> <span class="muted">${esc(t.dept)}</span></td>`+
+    MS.map(m=>{const s=msState(t.id,m.k);return `<td>${s.sub?`<button class="chip c-${s.k}" data-sub="${s.sub.id}">${STL[s.k]}</button>`:chip(s.k)}</td>`}).join('')+'</tr>'}
+  mx+='</tbody></table></div><div class="legend"><span><i style="background:#1f9d6f"></i>완료</span><span><i style="background:#2f6fd6"></i>제출(피드백 대기)</span><span><i style="background:#e0860f"></i>보완 요청</span><span><i style="background:#d64545"></i>미제출</span><span><i style="background:#c8d2ce"></i>예정</span></div>';
+  return head('현황판',`${esc(S.cohort.org)} · ${esc(S.cohort.name)} · 1회차 ${fmtD(S.cohort.start)} 시작, 오늘은 ${Math.floor((parseD(todayS())-parseD(S.cohort.start))/DAY)+1}일째`)+
+  (S.cohort.notice?`<div class="notice"><b>공지</b> · ${esc(S.cohort.notice)}</div>`:'')+
+  `<div class="grid g4" style="margin-bottom:16px">
+    <div class="card kpi">${ring(R.submit)}<div><div class="t">마감 지난 과제 제출률</div><div class="v">${Math.round(R.submit*100)}%</div></div></div>
+    <div class="card kpi">${ring(R.fb,'#2f6fd6')}<div><div class="t">피드백 처리율</div><div class="v">${desk.length}건 대기</div></div></div>
+    <div class="card kpi">${role==='obs'?ring(0,'#ccc'):ring(R.ck,'#8a5bd6')}<div><div class="t">주간 체크인 참여율</div><div class="v">${role==='obs'?'—':Math.round(R.ck*100)+'%'}</div></div></div>
+    <div class="card kpi">${ring(S.teams.length?risk.length/S.teams.length:0,'#d64545')}<div><div class="t">이탈 위험 팀</div><div class="v">${risk.length} / ${S.teams.length}팀</div></div></div>
+  </div>
+  <div class="grid g32" style="margin-bottom:16px">
+    <div class="card"><h2>팀 × 마일스톤 현황 <span class="muted">제출 칸을 누르면 내용을 봅니다</span></h2>${mx}</div>
+    <div class="card"><h2>지금 챙길 일 <span class="muted">${visTodo.length}건</span></h2>
+      ${visTodo.length?visTodo.slice(0,9).map(w=>`<div class="todo"><span class="dot d-${w.lv}"></span><div><b>${esc(team(w.team).name)}</b> ${esc(w.txt)}<span class="rule">${w.rule}</span></div></div>`).join(''):'<div class="empty">챙길 일이 없습니다.</div>'}
+      ${visTodo.length>9?`<div class="muted" style="margin-top:6px">외 ${visTodo.length-9}건</div>`:''}
+    </div>
+  </div>
+  <div class="grid g32" style="margin-bottom:16px">
+    <div class="grid g2">
+      <div class="card"><h2>마일스톤별 완료 팀 수</h2>${bars(msBars,S.teams.length)}</div>
+      <div class="card"><h2>주차별 체크인 팀 수</h2>${role==='obs'?'<div class="empty">참관자에게는 표시하지 않습니다.</div>':bars(ckBars,S.teams.length,'#8a5bd6')}</div>
+    </div>
+    <div class="card"><h2>${parseD(todayS()).getMonth()+1}월 일정</h2>${calendar(todayS().slice(0,7))}<div class="legend"><span><i style="background:#1f9d6f"></i>집체교육</span><span><i style="background:#c5e8d8"></i>온라인 점검</span></div></div>
+  </div>
+  <div class="card"><h2>이탈 위험 팀</h2>${risk.length?`<table><thead><tr><th>팀</th><th>사유</th><th>확인</th></tr></thead><tbody>${risk.map(t=>{const ak=S.acks[t.id];return `<tr><td><b>${esc(t.name)}</b> <span class="muted">${esc(t.topic)}</span></td><td>${W.filter(w=>w.team===t.id&&w.risk).map(w=>`<div>${esc(w.txt)} <span class="rule">${w.rule}</span></div>`).join('')}</td><td>${ak?`<span class="muted">${esc(ak.by)} · ${fmtDT(ak.at)} 확인</span>`:can('ack')?`<button class="btn sm" data-ack="${t.id}">확인함</button>`:'<span class="muted">미확인</span>'}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">이탈 위험 팀이 없습니다.</div>'}</div>`;
+}
+
+function vDesk(){
+  const items=deskItems(), now=Date.now(), cfg=S.cohort.cfg;
+  return head('피드백 작업대',`제출 후 ${cfg.fbHours}시간 안에 피드백합니다. 남은 시간이 적은 순서입니다.`)+
+  (role==='ops'?'<p><span class="ro">운영사는 댓글만 남길 수 있고, 완료·보완 결정은 강사가 합니다.</span></p>':'')+
+  `<div class="card">${items.length?`<table><thead><tr><th>팀</th><th>과제</th><th>제출</th><th>남은 시간</th><th></th></tr></thead><tbody>`+
+  items.map(s=>{const left=cfg.fbHours-(now-s.at)/HOUR;const m=MS.find(x=>x.k===s.ms);
+    return `<tr><td><b>${esc(team(s.team).name)}</b> <span class="muted">${esc(team(s.team).dept)}</span></td><td>${esc(m.name)} ${s.late?chip('miss','지각'):''}</td><td>${fmtDT(s.at)}<div class="muted">${esc(s.by)}</div></td><td>${left<0?chip('miss',Math.max(1,Math.floor(-left))+'시간 초과'):left<cfg.fbHours-cfg.fbWarn?chip('rev',Math.ceil(left)+'시간'):chip('sub',Math.ceil(left)+'시간')}</td><td><button class="btn sm pri" data-sub="${s.id}">${can('feedback')?'피드백':'보기'}</button></td></tr>`}).join('')+'</tbody></table>':'<div class="empty">피드백을 기다리는 제출이 없습니다.</div>'}</div>`;
+}
+
+function vTeams(){
+  return head('팀',`${S.teams.length}개 팀 · 팀을 누르면 과제정의서, 제출 기록, 구성원을 봅니다.`)+
+  `<div class="row" style="margin-bottom:14px">${roNote()}<span class="sp"></span>${can('teamEdit')?'<button class="btn pri" id="addTeam">팀 추가</button>':''}</div>`+
+  `<div class="grid g2">${S.teams.map(t=>{
+    const done=MS.filter(m=>msState(t.id,m.k).k==='done').length;
+    const W=warnings().filter(w=>w.team===t.id);
+    return `<div class="card teamcard" data-team="${t.id}">
+      <div class="row"><b style="font-size:16px">${esc(t.name)}</b><span class="muted">${esc(t.dept)}</span><span class="sp"></span>${chip('wait','트랙 '+t.track)} ${chip('done','목표 Level '+t.level)}</div>
+      <div style="margin:8px 0 12px;font-weight:600">${esc(t.topic)}</div>
+      <div class="row" style="margin-bottom:6px"><span class="muted">마일스톤 ${done}/${MS.length} 완료</span><span class="sp"></span><div class="avs">${t.members.map((m,i)=>avatar(m[0],i)).join('')}</div></div>
+      <div class="bar"><i style="width:${done/MS.length*100}%"></i></div>
+      ${W.length?`<div style="margin-top:10px">${W.slice(0,2).map(w=>`<div class="muted"><span class="dot d-${w.lv}" style="display:inline-block;margin:0 6px 0 0"></span>${esc(w.txt)}</div>`).join('')}</div>`:''}
+    </div>`}).join('')}</div>`;
+}
+
+let ckTeam='all';
+function vCheckins(){
+  const wk=weeksClosed().concat([mondayOf(todayS())]);
+  const ts=S.teams;
+  return head('주간 체크인','매주 진척·막힌 점·다음 계획을 짧게 남깁니다. 칸을 누르면 기록하거나 고칩니다.')+
+  `<div class="card tbl-wrap"><table class="mx"><thead><tr><th>팀</th>${wk.map((w,i)=>`<th>${i+1}주<div class="muted" style="font-weight:500">${fmtD(w)}</div></th>`).join('')}</tr></thead><tbody>`+
+  ts.map(t=>`<tr><td><b>${esc(t.name)}</b> <span class="muted">${esc(t.dept)}</span></td>`+wk.map((w,i)=>{
+    const c=S.checkins.find(c=>c.team===t.id&&c.week===w); const cur=i===wk.length-1;
+    const k=c?(c.blocked&&!c.resolved?'rev':'done'):cur?'wait':'miss';
+    const txt=c?(c.blocked&&!c.resolved?'막힘':'기록'):cur?'이번 주':'누락';
+    return `<td><button class="chip c-${k} ck" data-ck="${t.id}|${w}">${txt}</button></td>`}).join('')+'</tr>').join('')+
+  `</tbody></table><div class="legend"><span><i style="background:#1f9d6f"></i>기록</span><span><i style="background:#e0860f"></i>막힌 점 미해결</span><span><i style="background:#d64545"></i>누락</span></div></div>`;
+}
+
+let calMonth=null;
+function vSchedule(){
+  if(!calMonth) calMonth=todayS().slice(0,7);
+  const mv=n=>{const d=parseD(calMonth+'-01');d.setMonth(d.getMonth()+n);return ymd(d).slice(0,7)};
+  return head('일정',`1회차 ${fmtD(S.cohort.start)} 기준으로 접점 ${TPS.length}개와 제출 마감이 자동으로 정해집니다.`)+
+  `<div class="grid g32"><div class="card big"><div class="row" style="margin-bottom:10px"><button class="btn sm" data-cal="${mv(-1)}">◀</button><b style="font-size:15px">${calMonth.replace('-','년 ')}월</b><button class="btn sm" data-cal="${mv(1)}">▶</button></div>${calendar(calMonth,true)}<div class="legend"><span><i style="background:#1f9d6f"></i>집체교육</span><span><i style="background:#c5e8d8"></i>온라인 점검</span></div></div>
+  <div class="card"><h2>접점과 제출물</h2><table><tbody>${TPS.map(t=>{const ms=MS.find(m=>m.tp===t.k);const past=tpDate(t.k)<todayS();
+    return `<tr style="${past?'opacity:.6':''}"><td style="white-space:nowrap"><b>${fmtD(tpDate(t.k))}</b></td><td>${esc(t.name)}<div class="muted">${ms?`제출: ${esc(ms.name)} · 마감 ${fmtD(addD(tpDate(t.k),-1))} 23:59`:'제출물 없음'}</div></td></tr>`}).join('')}</tbody></table></div></div>`;
+}
+
+function vIssues(){
+  const list=(role==='lead'?S.issues.filter(i=>i.team===ROLES.lead.team):S.issues).slice().sort((a,b)=>(a.status===b.status?b.at-a.at:a.status==='open'?-1:1));
+  return head('Issue Log','팀이 혼자 풀기 어려운 문제를 기록하고, 담당을 정해 닫을 때까지 추적합니다.')+
+  `<div class="row" style="margin-bottom:14px">${role==='ops'?'<span class="ro">운영사는 보기만 할 수 있습니다.</span>':''}<span class="sp"></span>${(role==='inst'||role==='lead')?'<button class="btn pri" id="addIssue">이슈 추가</button>':''}</div>`+
+  `<div class="card">${list.length?`<table><thead><tr><th>상태</th><th>팀</th><th>내용</th><th>담당</th><th>열린 날</th><th></th></tr></thead><tbody>${list.map(i=>`<tr><td>${i.status==='open'?chip('rev','열림'):chip('done','해결')}</td><td>${esc(team(i.team)?.name||'-')}</td><td>${esc(i.title)}</td><td>${esc(i.owner)}</td><td>${fmtDT(i.at)}<div class="muted">${i.status==='open'?Math.floor((Date.now()-i.at)/DAY)+'일째':'해결 '+fmtDT(i.resolvedAt)}</div></td><td>${can('issue',i.team)?`<button class="btn sm" data-issue="${i.id}">${i.status==='open'?'해결로':'다시 열기'}</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">이슈가 없습니다.</div>'}</div>`;
+}
+
+function vSettings(){
+  const c=S.cohort, g=c.cfg;
+  const num=(k,l,u)=>`<label class="f">${l}</label><div class="row"><input type="number" min="1" data-cfg="${k}" value="${g[k]}" style="width:100px"> <span class="muted">${u}</span></div>`;
+  return head('설정','과정 정보, 일정 기준, 경고 기준, 데이터를 관리합니다. 강사에게만 보입니다.')+
+  `<div class="grid g2"><div class="card"><h2>과정</h2>
+    <label class="f">기관</label><input type="text" id="sOrg" value="${esc(c.org)}">
+    <label class="f">과정명</label><input type="text" id="sName" value="${esc(c.name)}">
+    <label class="f">1회차 날짜 (바꾸면 모든 접점·마감이 다시 계산됩니다)</label><input type="date" id="sStart" value="${c.start}">
+    <label class="f">공지</label><textarea id="sNotice">${esc(c.notice)}</textarea>
+    <div style="margin-top:12px"><button class="btn pri" id="saveCohort">저장</button></div></div>
+  <div class="card"><h2>경고 기준</h2>
+    ${num('fbHours','피드백 기한 (WR-03)','시간')}${num('fbWarn','피드백 임박 표시 시작','시간 경과 후')}${num('reviseDays','보완 요청 후 재제출 기한 (WR-04)','일')}${num('checkinMiss','체크인 연속 누락 (WR-05)','주')}${num('blockedWeeks','막힌 점 연속 미해결 (WR-06)','주')}${num('issueDays','이슈 장기 미해결 (WR-09)','일')}${num('soonDays','마감 임박 표시 (WR-02)','일 전부터')}
+    <div style="margin-top:12px"><button class="btn pri" id="saveCfg">저장</button></div></div>
+  <div class="card"><h2>데이터</h2><p class="muted">목업 데이터는 이 브라우저에만 저장됩니다. 다른 PC로 옮기려면 백업 파일을 쓰세요.</p>
+    <div class="row"><button class="btn" id="exportBtn">JSON 백업 내려받기</button><label class="btn" style="display:inline-block">백업 불러오기<input type="file" id="importIn" accept="application/json" class="hide"></label><button class="btn warn" id="reset2">예시로 초기화</button></div></div>
+  <div class="card"><h2>활동 기록 <span class="muted">최근 ${Math.min(S.audit.length,30)}건</span></h2><table><tbody>${S.audit.slice(0,30).map(a=>`<tr><td class="muted" style="white-space:nowrap">${fmtDT(a.at)}</td><td>${esc(a.by)}</td><td>${esc(a.t)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ---------- 오른쪽 패널 ---------- */
+let openPanel=null;
+function showPanel(title,fn){openPanel=()=>{$('#pt').textContent=title;$('#pbody').innerHTML=fn();fillSubForm()};openPanel();$('#panel').classList.add('on');$('#ov').classList.add('on')}
+function closePanel(){openPanel=null;$('#panel').classList.remove('on');$('#ov').classList.remove('on')}
+
+function pSub(id){
+  showPanel('제출 내용',()=>{
+    const s=S.subs.find(x=>x.id===id); if(!s) return '<div class="empty">없는 제출입니다.</div>';
+    const t=team(s.team), m=MS.find(x=>x.k===s.ms), st=s.status==='done'?'done':s.status==='revise'?'rev':'sub';
+    const left=S.cohort.cfg.fbHours-(Date.now()-s.at)/HOUR;
+    return `<div class="sec"><div class="row"><b style="font-size:16px">${esc(t.name)} · ${esc(m.name)}</b>${chip(st)}${s.late?chip('miss','지각'):''}</div>
+      <div class="muted">${fmtDT(s.at)} 제출 · ${esc(s.by)} · 마감 ${fmtDT(dueMs(s.ms))}${s.status==='submitted'?` · 피드백 ${left<0?Math.max(1,Math.floor(-left))+'시간 초과':Math.ceil(left)+'시간 남음'}`:''}</div></div>
+    <div class="sec"><h4>제출 양식</h4><dl class="kv">${Object.entries(s.content).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <div class="muted" style="margin-top:6px">✓ 제출 시 민감정보 미포함을 확인함</div></div>
+    ${s.fbText?`<div class="sec"><h4>강사 피드백</h4><div class="cmt"><b>${esc(s.fbBy)}</b> · ${fmtDT(s.fbAt)} · ${chip(st)}<div>${esc(s.fbText)}</div></div></div>`:''}
+    ${can('feedback')?`<div class="sec"><h4>${s.status==='submitted'?'피드백 남기기':'피드백 고치기'}</h4><textarea id="fbText" placeholder="잘된 점, 고칠 점, 다음 단계">${esc(s.status==='submitted'?'':s.fbText)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn pri" data-fb="done|${s.id}">완료</button><button class="btn warn" data-fb="revise|${s.id}">보완 요청</button></div></div>`:''}
+    <div class="sec"><h4>댓글 ${s.comments.length}</h4>${s.comments.map(c=>`<div class="cmt"><b>${esc(c.by)}</b> <span class="muted">${fmtDT(c.at)}</span><div>${esc(c.t)}</div></div>`).join('')||'<div class="muted">댓글이 없습니다.</div>'}
+      ${can('comment',s.team)?`<div class="row" style="margin-top:8px"><input type="text" id="cmtIn" placeholder="댓글" style="flex:1"><button class="btn" data-cmt="${s.id}">남기기</button></div>`:''}</div>
+    ${subsOf(s.team,s.ms).length>1?`<div class="sec"><h4>이전 제출</h4>${subsOf(s.team,s.ms).filter(x=>x.id!==s.id).map(x=>`<div><button class="btn sm" data-sub="${x.id}">${fmtDT(x.at)} · ${STL[x.status==='done'?'done':x.status==='revise'?'rev':'sub']}</button></div>`).join('')}</div>`:''}`;
+  });
+}
+
+let teamTab='overview';
+function pTeam(id,tab){
+  if(tab) teamTab=tab;
+  showPanel('팀 상세',()=>{
+    const t=team(id); if(!t) return '';
+    const tabs=[['overview','개요'],['charter','과제정의서'],['subs','제출']].concat(can('seeCheckins')?[['ck','체크인']]:[]);
+    let body='';
+    if(teamTab==='overview'){
+      const ed=can('teamEdit');
+      body=`<div class="sec"><h4>과제</h4>${ed?`<label class="f">팀 이름</label><input type="text" id="tName" value="${esc(t.name)}"><label class="f">부서</label><input type="text" id="tDept" value="${esc(t.dept)}"><label class="f">주제</label><input type="text" id="tTopic" value="${esc(t.topic)}">
+        <div class="row"><div style="flex:1"><label class="f">트랙</label><select class="f" id="tTrack">${['A','B','C'].map(x=>`<option ${x===t.track?'selected':''}>${x}</option>`).join('')}</select></div><div style="flex:1"><label class="f">목표 Level</label><select class="f" id="tLevel">${[1,2,3,4].map(x=>`<option ${x===t.level?'selected':''}>${x}</option>`).join('')}</select></div></div>
+        <label class="f">확정 MVP 범위</label><textarea id="tMvp">${esc(t.mvp)}</textarea><div style="margin-top:8px"><button class="btn pri" data-saveteam="${t.id}">저장</button></div>`
+        :`<dl class="kv"><dt>부서</dt><dd>${esc(t.dept)}</dd><dt>주제</dt><dd>${esc(t.topic)}</dd><dt>트랙</dt><dd>${t.track}</dd><dt>목표 Level</dt><dd>${t.level}</dd><dt>MVP 범위</dt><dd>${esc(t.mvp)}</dd></dl>`}</div>
+        <div class="sec"><h4>구성원</h4>${role==='obs'?'<div class="muted">참관자에게는 표시하지 않습니다.</div>':t.members.map((m,i)=>`<div class="row" style="padding:5px 0">${avatar(m[0],i)}<b>${esc(m[0])}</b><span class="muted">${esc(m[1])}</span><span class="sp"></span>${ed?`<button class="btn sm" data-delmem="${t.id}|${i}">빼기</button>`:''}</div>`).join('')}
+        ${ed?`<div class="row" style="margin-top:8px"><input type="text" id="mName" placeholder="이름" style="flex:1"><select class="f" id="mRole" style="width:100px">${['PM','빌더','QA','문서'].map(r=>`<option>${r}</option>`).join('')}</select><button class="btn" data-addmem="${t.id}">추가</button></div><div class="muted" style="margin-top:4px">실제 운영에서는 이메일로 초대합니다.</div>`:''}</div>`;
+    }
+    if(teamTab==='charter'){
+      const c=t.charter, ed=can('charter',t.id);
+      const F=[['problem','해결할 문제'],['asis','AS-IS (지금 방식)'],['tobe','TO-BE (바뀐 방식)'],['input','입력'],['rules','처리 규칙'],['output','산출물'],['data','사용할 데이터'],['effect','기대효과']];
+      body=`<div class="sec"><div class="row"><span class="muted">버전 ${c.versions} · 최근 수정 ${fmtDT(c.updated)}</span><span class="sp"></span>${c.secure?chip('done','보안 확인됨'):chip('miss','보안 확인 전')}</div>`+
+        (ed?F.map(([k,l])=>`<label class="f">${l}</label><textarea data-ch="${k}">${esc(c[k])}</textarea>`).join('')+
+        `<label class="chk"><input type="checkbox" id="chSecure" ${c.secure?'checked':''}> <span>환자 정보·개인정보·내부 기밀이 들어 있지 않음을 확인했습니다.</span></label><div style="margin-top:10px"><button class="btn pri" data-savech="${t.id}">저장 (새 버전)</button></div>`
+        :`<dl class="kv">${F.map(([k,l])=>`<dt>${l}</dt><dd>${esc(c[k])||'<span class="muted">—</span>'}</dd>`).join('')}</dl>`)+'</div>';
+    }
+    if(teamTab==='subs'){
+      const nextMs=MS.find(m=>['wait','miss','rev'].includes(msState(t.id,m.k).k));
+      body=`<div class="sec"><table><tbody>${MS.map(m=>{const s=msState(t.id,m.k);return `<tr><td><b>${esc(m.name)}</b><div class="muted">마감 ${fmtDT(dueMs(m.k))}</div></td><td>${s.sub?`<button class="chip c-${s.k}" data-sub="${s.sub.id}">${STL[s.k]}</button>`:chip(s.k)}</td></tr>`}).join('')}</tbody></table></div>`+
+      (can('submit',t.id)?`<div class="sec"><h4>${role==='lead'?'제출하기':'제출 대리 기록'}</h4><select class="f" id="subMs">${MS.map(m=>`<option value="${m.k}" ${nextMs&&m.k===nextMs.k?'selected':''}>${esc(m.name)} · ${STL[msState(t.id,m.k).k]}</option>`).join('')}</select><div id="subForm"></div></div>`:'');
+    }
+    if(teamTab==='ck'){
+      const list=S.checkins.filter(c=>c.team===t.id).sort((a,b)=>b.week.localeCompare(a.week));
+      body=`<div class="sec">${list.map(c=>`<div class="cmt"><b>${fmtD(c.week)} 주</b> <span class="muted">${esc(c.by)}</span>${c.blocked?(c.resolved?' '+chip('done','해결'):' '+chip('rev','막힘')):''}<div>진척: ${esc(c.progress)}</div>${c.blocked?`<div>막힌 점: ${esc(c.blocked)}</div>`:''}<div class="muted">다음: ${esc(c.next)}</div></div>`).join('')||'<div class="muted">기록이 없습니다.</div>'}</div>`;
+    }
+    return `<div class="row" style="margin-bottom:6px"><b style="font-size:17px">${esc(t.name)}</b><span class="muted">${esc(t.dept)} · ${esc(t.topic)}</span></div><div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${k===teamTab?'on':''}" data-ttab="${t.id}|${k}">${l}</button>`).join('')}</div>`+body;
+  });
+}
+function fillSubForm(){
+  const sel=$('#subMs'); if(!sel) return;
+  const m=MS.find(x=>x.k===sel.value);
+  $('#subForm').innerHTML=m.form.map((f,i)=>`<label class="f">${esc(f)}</label><textarea data-sf="${i}"></textarea>`).join('')+
+    `<label class="chk"><input type="checkbox" id="subSecure"> <span>환자 정보·개인정보·내부 기밀이 들어 있지 않음을 확인했습니다. (확인해야 제출됩니다)</span></label><div style="margin-top:10px"><button class="btn pri" id="doSubmit">제출</button></div>`;
+}
+
+function pCheckin(tm,week){
+  showPanel('주간 체크인',()=>{
+    const t=team(tm), c=S.checkins.find(c=>c.team===tm&&c.week===week), ed=can('checkin',tm);
+    return `<div class="sec"><b style="font-size:16px">${esc(t.name)} · ${fmtD(week)} 주</b>${c?`<div class="muted">${esc(c.by)} · ${fmtDT(c.at)}</div>`:''}</div>`+
+    (ed?`<label class="f">이번 주 진척</label><textarea id="ckP">${esc(c?.progress)}</textarea><label class="f">막힌 점 (없으면 비워 두세요)</label><textarea id="ckB">${esc(c?.blocked)}</textarea><label class="f">다음 주 계획</label><textarea id="ckN">${esc(c?.next)}</textarea>
+      ${c?.blocked?`<label class="chk" style="background:#eef7f2"><input type="checkbox" id="ckR" ${c.resolved?'checked':''}> <span>막힌 점이 해결됐습니다.</span></label>`:''}
+      <div style="margin-top:10px"><button class="btn pri" data-saveck="${tm}|${week}">저장</button></div>`
+    :c?`<dl class="kv"><dt>진척</dt><dd>${esc(c.progress)}</dd><dt>막힌 점</dt><dd>${esc(c.blocked)||'—'}${c.blocked?' '+(c.resolved?chip('done','해결'):chip('rev','미해결')):''}</dd><dt>다음 계획</dt><dd>${esc(c.next)}</dd></dl>`:'<div class="empty">이 주 기록이 없습니다.</div>');
+  });
+}
+
+/* ---------- 동작 ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-sub],[data-team],[data-ack],[data-fb],[data-cmt],[data-ttab],[data-saveteam],[data-addmem],[data-delmem],[data-savech],[data-ck],[data-saveck],[data-issue],[data-cal],#doSubmit,#addTeam,#addIssue,#saveCohort,#saveCfg,#exportBtn,#reset2');
+  if(!el) return;
+  const d=el.dataset;
+  if(d.sub){e.preventDefault();pSub(d.sub);return}
+  if(d.team&&!d.saveteam){e.preventDefault();pTeam(d.team,'overview');return}
+  if(d.ack){S.acks[d.ack]={by:me().name,at:Date.now()};save(`${team(d.ack).name} 이탈 위험을 확인함`);toast('확인함으로 표시했습니다.');return}
+  if(d.fb){const [st,id]=d.fb.split('|');const s=S.subs.find(x=>x.id===id);const txt=$('#fbText').value.trim();
+    if(!txt){toast('피드백 내용을 적어 주세요.');return}
+    s.status=st;s.fbText=txt;s.fbAt=Date.now();s.fbBy=me().name;
+    save(`${team(s.team).name} ${MS.find(m=>m.k===s.ms).name}: ${st==='done'?'완료':'보완 요청'}`);toast(st==='done'?'완료로 처리했습니다.':'보완을 요청했습니다.');return}
+  if(d.cmt){const v=$('#cmtIn').value.trim();if(!v)return;const s=S.subs.find(x=>x.id===d.cmt);s.comments.push({by:me().name,at:Date.now(),t:v});save(`${team(s.team).name} 제출에 댓글`);return}
+  if(d.ttab){const [id,k]=d.ttab.split('|');pTeam(id,k);return}
+  if(d.saveteam){const t=team(d.saveteam);t.name=$('#tName').value.trim()||t.name;t.dept=$('#tDept').value.trim();t.topic=$('#tTopic').value.trim();t.track=$('#tTrack').value;t.level=+$('#tLevel').value;t.mvp=$('#tMvp').value.trim();save(`${t.name} 정보 수정`);toast('저장했습니다.');return}
+  if(d.addmem){const n=$('#mName').value.trim();if(!n){toast('이름을 적어 주세요.');return}const t=team(d.addmem);t.members.push([n,$('#mRole').value]);save(`${t.name} 구성원 추가: ${n}`);return}
+  if(d.delmem){const [id,i]=d.delmem.split('|');const t=team(id);const n=t.members[i][0];t.members.splice(+i,1);save(`${t.name} 구성원 제외: ${n}`);return}
+  if(d.savech){const t=team(d.savech);document.querySelectorAll('[data-ch]').forEach(x=>t.charter[x.dataset.ch]=x.value.trim());t.charter.secure=$('#chSecure').checked;t.charter.versions++;t.charter.updated=Date.now();save(`${t.name} 과제정의서 v${t.charter.versions} 저장`);toast('새 버전으로 저장했습니다.');return}
+  if(el.id==='doSubmit'){const sel=$('#subMs').value;const m=MS.find(x=>x.k===sel);const tmId=document.querySelector('[data-ttab]').dataset.ttab.split('|')[0];
+    if(!$('#subSecure').checked){toast('보안 확인에 체크해야 제출됩니다.');return}
+    const content={};document.querySelectorAll('[data-sf]').forEach(x=>content[m.form[+x.dataset.sf]]=x.value.trim()||'(비어 있음)');
+    const at=Date.now();
+    S.subs.push({id:uid(),team:tmId,ms:sel,at,by:role==='lead'?me().name:me().name+'(대리 기록)',content,secure:true,late:at>dueMs(sel),status:'submitted',fbText:'',fbAt:null,fbBy:'',comments:[]});
+    save(`${team(tmId).name} ${m.name} 제출`);toast('제출했습니다. 피드백 작업대에 올라갑니다.');return}
+  if(d.ck){const [tm,w]=d.ck.split('|');pCheckin(tm,w);return}
+  if(d.saveck){const [tm,w]=d.saveck.split('|');let c=S.checkins.find(c=>c.team===tm&&c.week===w);
+    if(!c){c={team:tm,week:w};S.checkins.push(c)}
+    const nb=$('#ckB').value.trim(); c.resolved=nb&&nb===c.blocked&&$('#ckR')?$('#ckR').checked:false;
+    c.progress=$('#ckP').value.trim();c.blocked=nb;c.next=$('#ckN').value.trim();c.by=role==='lead'?me().name:me().name+'(대리 기록)';c.at=Date.now();
+    save(`${team(tm).name} ${fmtD(w)} 주 체크인 기록`);toast('저장했습니다.');return}
+  if(d.issue){const i=S.issues.find(x=>x.id===d.issue);i.status=i.status==='open'?'resolved':'open';i.resolvedAt=i.status==='resolved'?Date.now():null;save(`이슈 「${i.title}」 ${i.status==='open'?'다시 열기':'해결'}`);return}
+  if(d.cal){calMonth=d.cal;render();return}
+  if(el.id==='addTeam'){const n=S.teams.length+1;const id='T'+uid();S.teams.push({id,name:n+'팀',dept:'',topic:'새 과제',track:'A',level:1,mvp:'',members:[],charter:{problem:'',asis:'',tobe:'',input:'',rules:'',output:'',data:'',effect:'',secure:false,versions:0,updated:Date.now()}});save(`${n}팀 등록 (마일스톤 ${MS.length}개 자동 생성)`);pTeam(id,'overview');return}
+  if(el.id==='addIssue'){showPanel('이슈 추가',()=>`<label class="f">팀</label><select class="f" id="iTeam">${S.teams.filter(t=>role!=='lead'||t.id===ROLES.lead.team).map(t=>`<option value="${t.id}">${esc(t.name)} · ${esc(t.dept)}</option>`).join('')}</select><label class="f">내용</label><input type="text" id="iTitle"><label class="f">담당</label><select class="f" id="iOwner">${['강사','운영사','교육담당자','팀'].map(x=>`<option>${x}</option>`).join('')}</select><div style="margin-top:10px"><button class="btn pri" id="saveIssue">추가</button></div>`);return}
+  if(el.id==='saveCohort'){const c=S.cohort;const ns=$('#sStart').value;c.org=$('#sOrg').value.trim();c.name=$('#sName').value.trim()||c.name;c.notice=$('#sNotice').value.trim();
+    if(ns&&ns!==c.start){c.start=ns;save('1회차 날짜 변경 → 일정 다시 계산');}else save('과정 정보 수정');toast('저장했습니다.');return}
+  if(el.id==='saveCfg'){document.querySelectorAll('[data-cfg]').forEach(x=>{const v=Math.max(1,parseInt(x.value)||1);S.cohort.cfg[x.dataset.cfg]=v});save('경고 기준 변경');toast('저장했습니다.');return}
+  if(el.id==='exportBtn'){const b=new Blob([JSON.stringify({format:'ax-project-hub-mockup/v1',exported_at:new Date().toISOString(),data:S},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ax-project-hub-backup-'+todayS()+'.json';a.click();return}
+  if(el.id==='reset2'){doReset();return}
+});
+document.addEventListener('click',e=>{if(e.target.id==='saveIssue'){const t=$('#iTitle').value.trim();if(!t){toast('내용을 적어 주세요.');return}S.issues.push({id:uid(),team:$('#iTeam').value,title:t,owner:$('#iOwner').value,status:'open',at:Date.now(),resolvedAt:null});closePanel();save(`이슈 추가: ${t}`)}});
+document.addEventListener('change',e=>{
+  if(e.target.id==='subMs') fillSubForm();
+  if(e.target.id==='importIn'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);const d=j.data||j;if(!d.teams||!d.cohort)throw 0;S=d;save('백업 불러오기');toast('불러왔습니다.')}catch(_){toast('이 목업의 백업 파일이 아닙니다.')}})}
+});
+function doReset(){if(!confirm('입력한 내용을 지우고 처음 예시로 되돌릴까요?'))return;S=seed();store(KEY,S);closePanel();render();toast('예시로 되돌렸습니다.')}
+$('#resetBtn').onclick=doReset;
+$('#ov').onclick=closePanel;$('#pclose').onclick=closePanel;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+const rs=$('#roleSel');rs.innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===role?'selected':''}>${v.label} (${v.name})</option>`).join('');
+rs.onchange=()=>{role=rs.value;store(RKEY,role);closePanel();render();toast(me().label+' 화면으로 바꿨습니다.')};
+window.addEventListener('hashchange',()=>{closePanel();render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
