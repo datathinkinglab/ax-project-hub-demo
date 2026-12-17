@@ -145,7 +145,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--g3);border-color
   <select id="roleSel"></select>
   <button class="btn sm" id="resetBtn">예시 초기화</button>
 </div></div>
-<div class="safety">환자 정보·개인정보·병원 내부 자료는 입력하지 마세요. 이 목업은 교육 운영 흐름을 보여 주기 위한 화면입니다.</div>
+<div class="safety">도면·설계 자료, 선주·고객사 정보, 개인정보 등 사내 기밀은 입력하지 마세요. 이 목업은 교육 운영 흐름을 보여 주기 위한 화면입니다.</div>
 
 <div class="wrap">
   <aside class="side" id="side"></aside>
@@ -159,7 +159,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--g3);border-color
 <script>
 'use strict';
 /* ---------- 기본 도구 ---------- */
-const KEY='axhub-mockup-v1', RKEY='axhub-mockup-role';
+const KEY='axhub-mockup-v2', RKEY='axhub-mockup-role';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HOUR=3600e3, DAY=86400e3;
@@ -189,7 +189,7 @@ const TPS=[
   {k:'t8',name:'4회차 집체 · 최종 발표',off:91,type:'집체'}];
 const MS=[
   {k:'m1',name:'과제정의서',tp:'t2',form:['해결할 문제와 대상 업무','AS-IS → TO-BE 한 줄 요약','이번 과정에서 만들 MVP 범위']},
-  {k:'m2',name:'업무 흐름·데이터 정리',tp:'t3',form:['현재 업무 흐름(단계별)','필요한 입력 자료와 출처','민감정보 포함 여부와 처리 방법']},
+  {k:'m2',name:'업무 흐름·데이터 정리',tp:'t3',form:['현재 업무 흐름(단계별)','필요한 입력 자료와 출처','도면·기밀 자료 포함 여부와 처리 방법']},
   {k:'m3',name:'프로토타입 v0',tp:'t4',form:['만든 것(링크 또는 설명)','동작 확인한 시나리오','막힌 점']},
   {k:'m4',name:'MVP 기능 구현',tp:'t5',form:['구현한 기능 목록','현업 사용자 반응','남은 과제']},
   {k:'m5',name:'현장 테스트 결과',tp:'t6',form:['테스트 대상·기간','측정한 지표와 결과','개선 사항']},
@@ -227,27 +227,27 @@ function can(act,team){
 const COLORS=['#1f9d6f','#2f6fd6','#8a5bd6','#e0860f','#d64582','#178a9c','#6b7a2a'];
 function seed(){
   const now=Date.now(), t=todayS(), start=addD(t,-42);
-  const st={v:1,cohort:{name:'2027 AI 실무 혁신 부트캠프',org:'가톨릭관동대 국제성모병원',start,
-    notice:'중간점검 ② 주간입니다. 프로토타입 v0 제출 후 화면 캡처 대신 동작 설명을 남겨 주세요.',
+  const st={v:1,cohort:{name:'2027 AI 실무 혁신 부트캠프',org:'예시 조선소',start,
+    notice:'중간점검 ② 주간입니다. 프로토타입 v0 제출 시 도면·현장 사진 대신 동작 설명을 남겨 주세요.',
     cfg:{fbWarn:36,fbHours:48,reviseDays:7,checkinMiss:2,blockedWeeks:2,issueDays:14,soonDays:2}},
     teams:[],subs:[],checkins:[],issues:[],audit:[],acks:{}};
   const T=(id,name,dept,topic,track,level,mvp,members,charter)=>st.teams.push({id,name,dept,topic,track,level,mvp,members,charter});
   const C=(problem,asis,tobe,data,effect,secure,ver)=>({problem,asis,tobe,input:'',rules:'',output:'',data,effect,secure,versions:ver,updated:now-12*DAY});
-  T('A','1팀','간호부','퇴원 교육 안내문 자동 작성','A',3,'환자 유형별 퇴원 안내문 초안을 만들어 주는 웹 도구',
+  T('A','1팀','생산관리부','블록 공정 진척 주간보고 자동화','A',3,'블록별 공정 실적을 받아 주간 진척 보고서 초안을 만드는 웹 도구',
     [['한지원','PM'],['오세라','빌더'],['김도윤','QA'],['이하늘','문서']],
-    C('퇴원 안내문을 간호사가 매번 손으로 작성해 시간이 오래 걸림','병동별 양식을 복사해 수정, 1건 15분','유형 선택 → 초안 자동 생성 → 검토 후 출력, 1건 5분','표준 안내문 양식(개인정보 없음)','작성 시간 60% 단축',true,3));
-  T('B','2팀','원무팀','보험 심사 반송 사유 분류','B',2,'반송 사유 문장을 유형별로 분류하고 조치 안내를 붙이는 도구',
+    C('블록 공정 진척 보고를 직장·반장이 매주 엑셀로 손으로 취합해 시간이 오래 걸림','팀별 엑셀 취합 후 복사·붙여넣기, 주 4시간','실적 파일 업로드 → 지연 블록 표시·보고서 초안 자동 생성 → 검토, 주 1시간','블록별 계획·실적 공정률(가상 집계값)','보고 작성 시간 75% 단축',true,3));
+  T('B','2팀','품질경영부','용접 검사 불합격 사유 분류','B',2,'NDT·외관 검사 불합격 기록을 결함 유형별로 분류하고 재작업 안내를 붙이는 도구',
     [['최민준','PM'],['서유진','빌더'],['강태오','문서']],
-    C('반송 사유 확인과 담당자 배정이 늦음','엑셀로 수기 분류, 주 1회 취합','사유 입력 → 유형·담당 자동 제안','가상화한 반송 사유 문장 200건','처리 리드타임 2일 → 당일',true,2));
-  T('C','3팀','약제부','약품 재고·발주 예측','C',2,'주간 소모량으로 발주 필요 품목을 알려 주는 대시보드',
+    C('불합격 사유 확인과 재작업 배정이 늦고 반복 결함 파악이 어려움','검사원 메모를 엑셀로 수기 분류, 주 1회 취합','불합격 기록 입력 → 결함 유형·재작업 부서 자동 제안, 반복 결함 집계','가상화한 불합격 기록 300건','재작업 배정 리드타임 2일 → 당일',true,2));
+  T('C','3팀','자재·구매팀','의장품 자재 소요 예측','C',2,'호선별 공정 계획으로 의장품 소요 시점과 발주 필요 품목을 알려 주는 대시보드',
     [['윤서준','PM'],['정예린','빌더'],['박지호','QA'],['문가은','문서']],
-    C('결품·과다 재고가 반복됨','담당자 경험으로 발주','소모 추세 기반 발주 알림','품목별 주간 소모량(집계값)','결품 건수 절반',true,1));
-  T('D','4팀','진단검사의학과','검사 결과 문의 응대 도우미','B',3,'자주 묻는 검사 문의에 표준 답변을 찾아 주는 도우미',
+    C('자재 결품으로 탑재 공정이 멈추거나 과다 재고가 쌓임','담당자 경험과 엑셀로 발주 시점 판단','공정 계획 기반 소요 시점 계산 → 발주 알림','품목별 주간 출고량(가상 집계값)','자재 결품으로 인한 공정 지연 절반',true,1));
+  T('D','4팀','안전환경팀','작업 전 위험성평가(TBM) 도우미','B',3,'작업 종류를 고르면 표준 위험요인과 안전대책을 찾아 TBM 자료를 만들어 주는 도우미',
     [['임하준','PM'],['배수아','빌더'],['신동현','QA']],
-    C('외래 문의 전화가 몰려 검사 업무가 끊김','전화로 개별 응대','표준 답변 검색 → 안내','공개된 검사 안내 자료','문의 응대 시간 40% 감소',true,2));
-  T('E','5팀','행정지원팀','회의록·보고서 요약 도우미','A',1,'회의 메모를 받아 결정·할 일 중심 요약을 만드는 도구',
+    C('TBM 자료를 반마다 따로 만들어 위험요인 누락이 생김','이전 자료를 복사해 수정, 작업당 20분','작업 선택 → 위험요인·대책 자동 제안 → 반장 확인','사내 표준 위험성평가 목록(공개 가능 범위)','TBM 준비 시간 60% 감소, 누락 항목 감소',true,2));
+  T('E','5팀','설계지원팀','설계 변경 회의록 요약 도우미','A',1,'설계 변경 협의 메모를 받아 결정·후속 조치 중심 요약을 만드는 도구',
     [['조은우','PM'],['남지안','빌더'],['홍서현','문서']],
-    C('회의록 정리가 늦어 후속 조치가 누락됨','담당자가 다음 날 정리','회의 직후 요약 초안 자동 생성','','',false,1));
+    C('설계 변경 협의 후 회의록 정리가 늦어 생산 부서 후속 조치가 누락됨','담당자가 다음 날 정리해 메일로 공유','회의 직후 결정·조치 요약 초안 자동 생성','','',false,1));
   const due=m=>{const d=parseD(addD(addD(start,TPS.find(x=>x.k===MS.find(y=>y.k===m).tp).off),-1));d.setHours(23,59,0,0);return d.getTime()};
   const sub=(team,ms,at,status,fbText,fbAt,extra={})=>{
     const m=MS.find(x=>x.k===ms);
@@ -256,23 +256,23 @@ function seed(){
       status,fbText:fbText||'',fbAt:fbAt||null,fbBy:fbText?'이승묵':'',comments:extra.cm||[]});
   };
   // 1팀 정상
-  sub('A','m1',due('m1')-30*HOUR,'done','범위가 명확합니다. 병동 2곳으로 시작하세요.',due('m1')+20*HOUR);
-  sub('A','m2',due('m2')-20*HOUR,'done','표준 양식 출처를 문서에 남겨 두세요.',due('m2')+26*HOUR);
-  sub('A','m3',due('m3')-6*HOUR,'submitted',null,null,{by:'한지원',c:['https://example.com/demo (가상 링크)','내과 병동 퇴원 안내문 3종 생성 확인','출력 양식 줄바꿈이 깨짐']});
+  sub('A','m1',due('m1')-30*HOUR,'done','범위가 명확합니다. 2도크 한 곳으로 시작하세요.',due('m1')+20*HOUR);
+  sub('A','m2',due('m2')-20*HOUR,'done','실적 파일의 열 이름 정의를 문서에 남겨 두세요.',due('m2')+26*HOUR);
+  sub('A','m3',due('m3')-6*HOUR,'submitted',null,null,{by:'한지원',c:['https://example.com/demo (가상 링크)','2도크 블록 12개 진척 보고서 초안 생성 확인','출력 양식 줄바꿈이 깨짐']});
   // 2팀 피드백 대기
-  sub('B','m1',due('m1')-10*HOUR,'done','좋습니다.',due('m1')+30*HOUR);
+  sub('B','m1',due('m1')-10*HOUR,'done','결함 유형 분류 기준을 KS·사내 기준 중 하나로 정해 주세요.',due('m1')+30*HOUR);
   sub('B','m2',due('m2')-8*HOUR,'done','가상화 기준을 표로 정리해 주세요.',due('m2')+40*HOUR);
   sub('B','m3',due('m3')-40*HOUR,'submitted',null,null,{cm:[{by:'김운영',at:due('m3')-30*HOUR,t:'팀에서 오늘 중 피드백을 기다리고 있습니다.'}]});
   // 3팀 미제출·체크인 누락
-  sub('C','m1',due('m1')-2*HOUR,'done','데이터 범위를 품목 30개로 줄이세요.',due('m1')+44*HOUR);
+  sub('C','m1',due('m1')-2*HOUR,'done','데이터 범위를 의장품 30개 품목으로 줄이세요.',due('m1')+44*HOUR);
   sub('C','m2',due('m2')+30*HOUR,'done','확인했습니다.',due('m2')+70*HOUR);
   // 4팀 막힌 점 반복
   sub('D','m1',due('m1')-50*HOUR,'done','훌륭합니다.',due('m1')+10*HOUR);
-  sub('D','m2',due('m2')-15*HOUR,'done','공개 자료 목록 좋습니다.',due('m2')+22*HOUR);
+  sub('D','m2',due('m2')-15*HOUR,'done','표준 위험요인 목록 정리가 좋습니다.',due('m2')+22*HOUR);
   sub('D','m3',due('m3')-20*HOUR,'submitted',null,null);
   // 5팀 보완 요청 후 방치
   sub('E','m1',due('m1')+20*HOUR,'done','기대효과는 다음 제출까지 채워 주세요.',due('m1')+60*HOUR);
-  sub('E','m2',now-11*DAY,'revise','회의 메모 예시가 실제 회의 내용으로 보입니다. 가상 메모로 바꿔 다시 올려 주세요.',now-10*DAY);
+  sub('E','m2',now-11*DAY,'revise','회의 메모 예시에 실제 호선·도면 번호가 들어 있습니다. 가상 메모로 바꿔 다시 올려 주세요.',now-10*DAY);
   // 주간 체크인 (1회차 주부터 지난주까지)
   const w0=mondayOf(start), thisW=mondayOf(t);
   const weeks=[]; for(let w=w0; w<thisW; w=addD(w,7)) weeks.push(w);
@@ -282,14 +282,14 @@ function seed(){
       if(tm==='C'&&i>=weeks.length-2) continue;
       if(tm==='E'&&i===weeks.length-1) continue;
       let blocked='', resolved=false;
-      if(tm==='D'&&i>=weeks.length-2){blocked='검사 안내 자료의 최신본을 어디서 받아야 하는지 모름';}
-      if(tm==='A'&&i===2){blocked='노트북에서 프로그램 설치 권한이 없음';resolved=true}
+      if(tm==='D'&&i>=weeks.length-2){blocked='최신 작업표준서를 어디서 받아야 하는지 모름';}
+      if(tm==='A'&&i===2){blocked='사내 PC에 프로그램 설치 권한이 없음';resolved=true}
       st.checkins.push({team:tm,week:w,progress:prog[Math.min(i,prog.length-1)],blocked,resolved,next:'다음 단계 진행',by:tm==='A'?'한지원':'김운영(대리 기록)',at:parseD(addD(w,4)).getTime()+15*HOUR});
     }
   });
-  st.issues.push({id:uid(),team:'D',title:'검사 안내 자료 최신본 확보 경로 확인',owner:'운영사',status:'open',at:now-18*DAY,resolvedAt:null});
-  st.issues.push({id:uid(),team:'B',title:'반송 사유 예시 문장 가상화 기준 합의',owner:'강사',status:'open',at:now-4*DAY,resolvedAt:null});
-  st.issues.push({id:uid(),team:'A',title:'교육용 노트북 프로그램 설치 권한',owner:'교육담당자',status:'resolved',at:now-30*DAY,resolvedAt:now-26*DAY});
+  st.issues.push({id:uid(),team:'D',title:'최신 작업표준서 확보 경로 확인',owner:'운영사',status:'open',at:now-18*DAY,resolvedAt:null});
+  st.issues.push({id:uid(),team:'B',title:'불합격 기록 예시 가상화 기준 합의',owner:'강사',status:'open',at:now-4*DAY,resolvedAt:null});
+  st.issues.push({id:uid(),team:'A',title:'교육용 사내 PC 프로그램 설치 권한',owner:'교육담당자',status:'resolved',at:now-30*DAY,resolvedAt:now-26*DAY});
   st.audit.push({at:now-DAY,by:'시스템',t:'예시 과정을 만들었습니다.'});
   return st;
 }
@@ -509,7 +509,7 @@ function pSub(id){
     return `<div class="sec"><div class="row"><b style="font-size:16px">${esc(t.name)} · ${esc(m.name)}</b>${chip(st)}${s.late?chip('miss','지각'):''}</div>
       <div class="muted">${fmtDT(s.at)} 제출 · ${esc(s.by)} · 마감 ${fmtDT(dueMs(s.ms))}${s.status==='submitted'?` · 피드백 ${left<0?Math.max(1,Math.floor(-left))+'시간 초과':Math.ceil(left)+'시간 남음'}`:''}</div></div>
     <div class="sec"><h4>제출 양식</h4><dl class="kv">${Object.entries(s.content).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-      <div class="muted" style="margin-top:6px">✓ 제출 시 민감정보 미포함을 확인함</div></div>
+      <div class="muted" style="margin-top:6px">✓ 제출 시 도면·기밀 자료 미포함을 확인함</div></div>
     ${s.fbText?`<div class="sec"><h4>강사 피드백</h4><div class="cmt"><b>${esc(s.fbBy)}</b> · ${fmtDT(s.fbAt)} · ${chip(st)}<div>${esc(s.fbText)}</div></div></div>`:''}
     ${can('feedback')?`<div class="sec"><h4>${s.status==='submitted'?'피드백 남기기':'피드백 고치기'}</h4><textarea id="fbText" placeholder="잘된 점, 고칠 점, 다음 단계">${esc(s.status==='submitted'?'':s.fbText)}</textarea>
       <div class="row" style="margin-top:8px"><button class="btn pri" data-fb="done|${s.id}">완료</button><button class="btn warn" data-fb="revise|${s.id}">보완 요청</button></div></div>`:''}
@@ -540,7 +540,7 @@ function pTeam(id,tab){
       const F=[['problem','해결할 문제'],['asis','AS-IS (지금 방식)'],['tobe','TO-BE (바뀐 방식)'],['input','입력'],['rules','처리 규칙'],['output','산출물'],['data','사용할 데이터'],['effect','기대효과']];
       body=`<div class="sec"><div class="row"><span class="muted">버전 ${c.versions} · 최근 수정 ${fmtDT(c.updated)}</span><span class="sp"></span>${c.secure?chip('done','보안 확인됨'):chip('miss','보안 확인 전')}</div>`+
         (ed?F.map(([k,l])=>`<label class="f">${l}</label><textarea data-ch="${k}">${esc(c[k])}</textarea>`).join('')+
-        `<label class="chk"><input type="checkbox" id="chSecure" ${c.secure?'checked':''}> <span>환자 정보·개인정보·내부 기밀이 들어 있지 않음을 확인했습니다.</span></label><div style="margin-top:10px"><button class="btn pri" data-savech="${t.id}">저장 (새 버전)</button></div>`
+        `<label class="chk"><input type="checkbox" id="chSecure" ${c.secure?'checked':''}> <span>도면·선주 정보·개인정보 등 사내 기밀이 들어 있지 않음을 확인했습니다.</span></label><div style="margin-top:10px"><button class="btn pri" data-savech="${t.id}">저장 (새 버전)</button></div>`
         :`<dl class="kv">${F.map(([k,l])=>`<dt>${l}</dt><dd>${esc(c[k])||'<span class="muted">—</span>'}</dd>`).join('')}</dl>`)+'</div>';
     }
     if(teamTab==='subs'){
@@ -559,7 +559,7 @@ function fillSubForm(){
   const sel=$('#subMs'); if(!sel) return;
   const m=MS.find(x=>x.k===sel.value);
   $('#subForm').innerHTML=m.form.map((f,i)=>`<label class="f">${esc(f)}</label><textarea data-sf="${i}"></textarea>`).join('')+
-    `<label class="chk"><input type="checkbox" id="subSecure"> <span>환자 정보·개인정보·내부 기밀이 들어 있지 않음을 확인했습니다. (확인해야 제출됩니다)</span></label><div style="margin-top:10px"><button class="btn pri" id="doSubmit">제출</button></div>`;
+    `<label class="chk"><input type="checkbox" id="subSecure"> <span>도면·선주 정보·개인정보 등 사내 기밀이 들어 있지 않음을 확인했습니다. (확인해야 제출됩니다)</span></label><div style="margin-top:10px"><button class="btn pri" id="doSubmit">제출</button></div>`;
 }
 
 function pCheckin(tm,week){
